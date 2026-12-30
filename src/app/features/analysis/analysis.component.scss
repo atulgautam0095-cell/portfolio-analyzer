@@ -1,0 +1,14 @@
+.analysis-page {
+  .disclaimer { font-size: 0.82rem; color: #6b7280; font-style: italic; }
+  .empty-state {
+    padding: 24px;
+    background: #f9fafb;
+    border: 1px dashed #d1d5db;
+    border-radius: 10px;
+    text-align: center;
+  }
+}
+
+@media print {
+  .analysis-page .export-tools { display: none; }
+}

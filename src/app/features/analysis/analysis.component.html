@@ -1,0 +1,89 @@
+<div class="analysis-page">
+  <h1>Portfolio Analysis</h1>
+  <p class="disclaimer">Educational / strategic-planning tool. Not individualized investment advice.</p>
+
+  <div *ngIf="!store.holdings().length" class="empty-state">
+    <p>No holdings yet. Add some on the <a routerLink="/holdings">Holdings</a> page first.</p>
+  </div>
+
+  <ng-container *ngIf="result() as r">
+    <h2>Portfolio Overview & Key Takeaways</h2>
+    <p>
+      Total portfolio value: <strong>{{ r.totalValue | number: '1.0-2' }}</strong> across
+      {{ r.holdingsWithWeights.length }} holdings.
+      Unrealized P&amp;L:
+      <strong [class.positive]="r.totalUnrealizedPnl >= 0" [class.negative]="r.totalUnrealizedPnl < 0">
+        {{ r.totalUnrealizedPnl | number: '1.0-2' }} ({{ r.totalUnrealizedPnlPct }}%)
+      </strong>.
+      Composite risk score: <strong>{{ r.riskScore }}</strong> / 100 ({{ riskLabel(r.riskScore) }}).
+    </p>
+
+    <h2>Sector & Asset Allocation Breakdown</h2>
+    <table>
+      <thead><tr><th>Sector</th><th>Weight %</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let s of r.sectorBreakdown"><td>{{ s.sector }}</td><td>{{ s.weightPct }}%</td></tr>
+      </tbody>
+    </table>
+    <table>
+      <thead><tr><th>Market Cap Tier</th><th>Weight %</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let m of r.marketCapBreakdown"><td>{{ m.tier }}</td><td>{{ m.weightPct }}%</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Risk & Valuation Metrics</h2>
+    <ul>
+      <li>Average P/E across holdings with data: {{ r.avgPE ?? 'N/A' }}</li>
+      <li>Average dividend yield: {{ r.avgDividendYield ?? 'N/A' }}%</li>
+    </ul>
+    <table *ngIf="r.concentrationFlags.length">
+      <thead><tr><th>Flag Type</th><th>Label</th><th>Weight %</th><th>Severity</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let f of r.concentrationFlags" [class.high]="f.severity === 'High'">
+          <td>{{ f.type }}</td><td>{{ f.label }}</td><td>{{ f.weightPct }}%</td><td>{{ f.severity }}</td>
+        </tr>
+      </tbody>
+    </table>
+    <p *ngIf="!r.concentrationFlags.length">No concentration risk flags at current thresholds.</p>
+
+    <h2>Detailed Holding Analysis</h2>
+    <div *ngFor="let bucket of bucketOrder">
+      <h3>{{ bucket }}</h3>
+      <table *ngIf="r.bucketed[bucket].length; else none">
+        <thead><tr><th>Ticker</th><th>Sector</th><th>Cap</th><th>Weight %</th><th>P&amp;L %</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let h of r.bucketed[bucket]">
+            <td>{{ h.ticker }}</td><td>{{ h.sector }}</td><td>{{ h.marketCap }}</td><td>{{ h.weightPct }}%</td>
+            <td [class.positive]="(h.unrealizedPnlPct ?? 0) >= 0" [class.negative]="(h.unrealizedPnlPct ?? 0) < 0">
+              {{ h.unrealizedPnlPct ?? 0 }}%
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #none><p class="hint">None</p></ng-template>
+    </div>
+
+    <h2>Rebalancing & Tactical Recommendations</h2>
+    <table>
+      <thead><tr><th>Ticker</th><th>Action</th><th>Reason</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let a of r.rebalanceActions">
+          <td>{{ a.ticker }}</td>
+          <td [ngClass]="actionClass(a.action)">{{ a.action }}</td>
+          <td>{{ a.reason }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="export-tools">
+      <button type="button" class="secondary" (click)="printReport()">Print / Save as PDF</button>
+    </div>
+
+    <p class="disclaimer">
+      This analysis is quantitative and based solely on the figures entered and any live/EOD prices
+      fetched. It does not account for your complete financial situation, tax position, or account
+      structure, and should not be treated as personalized investment advice.
+    </p>
+  </ng-container>
+</div>

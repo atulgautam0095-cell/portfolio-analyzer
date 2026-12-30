@@ -1,0 +1,56 @@
+<div class="dashboard">
+  <h1>Dashboard</h1>
+
+  <div class="empty-state" *ngIf="!store.holdings().length">
+    <p>You haven't added any holdings yet.</p>
+    <a routerLink="/holdings" class="primary-link">Go to Holdings →</a>
+  </div>
+
+  <ng-container *ngIf="store.holdings().length">
+    <div class="cards" *ngIf="result() as r">
+      <div class="card">
+        <span class="label">Total Value</span>
+        <span class="metric">{{ r.totalValue | number: '1.0-2' }}</span>
+      </div>
+      <div class="card">
+        <span class="label">Unrealized P&amp;L</span>
+        <span class="metric" [class.positive]="r.totalUnrealizedPnl >= 0" [class.negative]="r.totalUnrealizedPnl < 0">
+          {{ r.totalUnrealizedPnl >= 0 ? '▲' : '▼' }} {{ r.totalUnrealizedPnlPct }}%
+        </span>
+      </div>
+      <div class="card">
+        <span class="label">Risk Score</span>
+        <span class="metric">{{ r.riskScore }} / 100</span>
+      </div>
+      <div class="card">
+        <span class="label">Concentration Flags</span>
+        <span class="metric" [class.negative]="r.concentrationFlags.length > 0">{{ r.concentrationFlags.length }}</span>
+      </div>
+    </div>
+
+    <div class="row">
+      <button type="button" class="secondary" (click)="refreshPrices()" [disabled]="marketData.isFetching()">
+        {{ marketData.isFetching() ? 'Fetching…' : 'Refresh Prices' }}
+      </button>
+      <span class="hint" *ngIf="marketData.lastUpdated() as t">Last updated {{ t | date: 'short' }}</span>
+    </div>
+    <p class="error" *ngIf="marketData.lastError() as err">{{ err }}</p>
+
+    <section *ngIf="result() as r">
+      <h2>Sector Allocation</h2>
+      <div class="bar-chart">
+        <div class="bar-row" *ngFor="let s of r.sectorBreakdown; index as i">
+          <span class="bar-label">{{ s.sector }}</span>
+          <div class="bar-track">
+            <div class="bar-fill" [style.width.%]="s.weightPct" [style.background]="colorFor(i)"></div>
+          </div>
+          <span class="bar-pct">{{ s.weightPct }}%</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="row cta">
+      <a routerLink="/analysis" class="primary-link">View Full Five-Dimension Analysis →</a>
+    </div>
+  </ng-container>
+</div>

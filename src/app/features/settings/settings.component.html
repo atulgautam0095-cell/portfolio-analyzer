@@ -1,0 +1,90 @@
+<div class="settings">
+  <h1>Settings</h1>
+  <p class="hint">Investment profile, constraints, and your live-data connection. Saved locally in your browser.</p>
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+
+    <section>
+      <h2>Live Market Data</h2>
+      <label>
+        Twelve Data API Key
+        <input type="text" formControlName="apiKey" placeholder="Paste your free API key" />
+      </label>
+      <p class="hint">
+        Get a free key (no card required) at
+        <a href="https://twelvedata.com/register" target="_blank" rel="noopener">twelvedata.com/register</a>.
+        US tickers (e.g. AAPL) are real-time on the free tier; most other exchanges (NSE/BSE, etc.)
+        return end-of-day prices on the free plan. The key is stored only in this browser and sent
+        directly to Twelve Data — never to any server of ours.
+      </p>
+    </section>
+
+    <section>
+      <h2>Market Context</h2>
+      <label>
+        Market
+        <select formControlName="market">
+          <option>India (NSE/BSE)</option>
+          <option>US (S&P/Nasdaq)</option>
+          <option>Global/Mixed</option>
+        </select>
+      </label>
+    </section>
+
+    <section>
+      <h2>Investment Profile</h2>
+      <div class="grid-3">
+        <label>
+          Time Horizon
+          <select formControlName="horizon">
+            <option>&lt;3 yrs</option>
+            <option>3-7 yrs</option>
+            <option>7+ yrs</option>
+          </select>
+        </label>
+        <label>
+          Risk Tolerance
+          <select formControlName="riskTolerance">
+            <option>Conservative</option>
+            <option>Moderate</option>
+            <option>Aggressive</option>
+          </select>
+        </label>
+        <label>
+          Primary Objective
+          <select formControlName="objective">
+            <option>Growth</option>
+            <option>Income/Dividends</option>
+            <option>Capital Preservation</option>
+            <option>Blend</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section>
+      <h2>Constraints</h2>
+      <div class="grid-3">
+        <label>
+          Cash Allocation (%)
+          <input type="number" formControlName="cashAllocationPct" min="0" max="100" />
+        </label>
+        <label>
+          Benchmark
+          <input type="text" formControlName="benchmark" placeholder="e.g. Nifty 50, S&P 500" />
+        </label>
+        <label>
+          Sectors to Avoid
+          <input type="text" formControlName="sectorsToAvoid" placeholder="comma-separated" />
+        </label>
+      </div>
+      <label>
+        Sectors to Emphasize
+        <input type="text" formControlName="sectorsToEmphasize" placeholder="comma-separated" />
+      </label>
+    </section>
+
+    <button type="submit" class="primary">Save Settings</button>
+    <span class="saved-msg" *ngIf="saved">Saved ✓</span>
+  </form>
+</div>

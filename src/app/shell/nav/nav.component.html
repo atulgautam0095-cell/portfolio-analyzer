@@ -1,0 +1,13 @@
+<nav class="topnav">
+  <div class="brand">📊 Portfolio Analyzer</div>
+  <div class="links">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/holdings" routerLinkActive="active">Holdings</a>
+    <a routerLink="/analysis" routerLinkActive="active">Analysis</a>
+    <a routerLink="/settings" routerLinkActive="active">Settings</a>
+  </div>
+  <div class="value-badge">
+    Total Value
+    <strong>{{ store.totalValue() | number: '1.0-2' }}</strong>
+  </div>
+</nav>

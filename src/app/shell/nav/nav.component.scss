@@ -1,0 +1,60 @@
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  background: #111827;
+  color: #f9fafb;
+  font-family: 'Inter', system-ui, sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    white-space: nowrap;
+  }
+
+  .links {
+    display: flex;
+    gap: 4px;
+    flex: 1;
+
+    a {
+      color: #cbd5e1;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background 0.15s ease, color 0.15s ease;
+
+      &:hover { background: #1f2937; color: #fff; }
+      &.active { background: #2563eb; color: #fff; }
+    }
+  }
+
+  .value-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    font-size: 0.72rem;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+
+    strong {
+      color: #34d399;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: normal;
+      text-transform: none;
+    }
+  }
+
+  @media (max-width: 720px) {
+    flex-wrap: wrap;
+    .links { order: 3; width: 100%; overflow-x: auto; }
+  }
+}
